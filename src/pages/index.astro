@@ -1,0 +1,30 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Counter from "@/components/Counter";
+import Users from "@/components/Users";
+---
+
+<BaseLayout title="svtest">
+  <h1 class="mb-2 text-2xl font-bold">svtest</h1>
+  <p class="mb-10 text-gray-500">
+    Astro + React + TypeScript + Tailwind, with nanostores for shared state and
+    @nanostores/query for data fetching.
+  </p>
+
+  <section class="mb-12">
+    <h2 class="mb-4 text-lg font-semibold">Shared state (nanostores)</h2>
+    <p class="mb-4 text-sm text-gray-500">
+      Two independent React islands read the same store. Increment one and the
+      other updates. The value is persisted to localStorage.
+    </p>
+    <div class="grid grid-cols-2 gap-4">
+      <Counter client:load label="Island A" />
+      <Counter client:load label="Island B" />
+    </div>
+  </section>
+
+  <section>
+    <h2 class="mb-4 text-lg font-semibold">Data fetching (@nanostores/query)</h2>
+    <Users client:load />
+  </section>
+</BaseLayout>
