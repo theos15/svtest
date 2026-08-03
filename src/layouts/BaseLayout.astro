@@ -13,11 +13,95 @@ const { title } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A production-ready team directory for fast people search, profile preview, and easy team connections."
+    />
     <title>{title}</title>
   </head>
-  <body class="min-h-screen bg-gray-50 font-sans text-gray-900 antialiased">
-    <main class="mx-auto max-w-2xl px-6 py-16">
-      <slot />
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-950 antialiased">
+    <a href="#main-content" class="skip-link focus-visible:ring focus-visible:ring-amber-300/80">
+      Skip to main content
+    </a>
+    <header id="sticky-header" class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-xl transition-transform duration-300 ease-out will-change-transform">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.3em] text-amber-300">GoldTrust</p>
+          <p class="text-sm text-slate-600">South Africa's trusted gold marketplace.</p>
+        </div>
+        <button
+          id="mobile-menu-toggle"
+          aria-controls="main-navigation"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-3 py-2 text-slate-950 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70 md:hidden"
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+        <nav id="main-navigation" aria-label="Page navigation" class="hidden w-full md:block md:w-auto">
+          <ul class="flex flex-col gap-3 text-sm md:flex-row md:flex-wrap md:items-center md:gap-3">
+            <li>
+              <a href="/" class="rounded-2xl border border-slate-200 bg-white px-4 py-2 text-slate-950 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70">
+                Home
+              </a>
+            </li>
+            <li>
+              <a href="#team-directory" class="rounded-2xl border border-slate-200 bg-white px-4 py-2 text-slate-950 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/70">
+                Directory
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="min-h-screen w-full scroll-mt-28 px-6 py-10">
+      <div class="w-full rounded-[2rem] border border-slate-200 bg-white p-6 shadow-[0_25px_60px_-30px_rgba(15,23,42,0.08)] backdrop-blur-xl">
+        <slot />
+      </div>
     </main>
+    <script type="text/javascript">
+      (() => {
+        const header = document.getElementById("sticky-header");
+        if (!header) return;
+
+        let lastScrollY = window.pageYOffset;
+        let ticking = false;
+
+        const updateHeader = () => {
+          const currentScroll = window.pageYOffset;
+          if (currentScroll <= 0) {
+            header.classList.remove("header-hidden");
+          } else if (currentScroll > lastScrollY && currentScroll > 80) {
+            header.classList.add("header-hidden");
+          } else if (currentScroll < lastScrollY) {
+            header.classList.remove("header-hidden");
+          }
+          lastScrollY = currentScroll;
+          ticking = false;
+        };
+
+        const onScroll = () => {
+          if (!ticking) {
+            window.requestAnimationFrame(updateHeader);
+            ticking = true;
+          }
+        };
+
+        const menuToggle = document.getElementById("mobile-menu-toggle");
+        const mainNavigation = document.getElementById("main-navigation");
+
+        const toggleMenu = () => {
+          if (!menuToggle || !mainNavigation) return;
+          const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+          menuToggle.setAttribute("aria-expanded", String(!expanded));
+          mainNavigation.classList.toggle("hidden");
+        };
+
+        menuToggle?.addEventListener("click", toggleMenu);
+        window.addEventListener("scroll", onScroll, { passive: true });
+      })();
+    </script>
   </body>
 </html>
