@@ -1,4 +1,4 @@
-# svtest
+# Team Directory
 
 A barebones scaffold for building with **Astro**, **React**, **TypeScript**,
 **Tailwind CSS**, **[nanostores](https://github.com/nanostores/nanostores)**
@@ -28,25 +28,30 @@ Then open http://localhost:4321.
 
 ```
 src/
-├── components/     React islands (.tsx)
-│   ├── Counter.tsx   reads shared nanostore state
-│   └── Users.tsx     reads a @nanostores/query fetcher store
-├── layouts/        Astro layouts
-├── pages/          Astro routes (index.astro)
-├── stores/         nanostores
-│   ├── counter.ts    persistent shared state
-│   └── users.ts      @nanostores/query fetcher
-└── styles/         global.css (Tailwind entry)
+├── components/         React islands (.tsx)
+│   └── Users.tsx         searchable user directory island
+├── components/ui/      reusable UI primitives
+│   ├── Button.tsx
+│   ├── Card.tsx
+│   ├── Input.tsx
+│   ├── EmptyState.tsx
+│   ├── ErrorState.tsx
+│   ├── LoadingState.tsx
+│   ├── Skeleton.tsx
+│   ├── Badge.tsx
+│   └── Avatar.tsx
+├── layouts/            Astro layouts
+├── pages/              Astro routes (index.astro)
+├── stores/             nanostores
+│   └── users.ts        @nanostores/query fetcher
+└── styles/             global.css (Tailwind entry)
 ```
 
 ## How it fits together
 
 - **Astro pages** render static HTML and mount React components as
   [islands](https://docs.astro.build/en/concepts/islands/) with a `client:*`
-  directive (e.g. `<Counter client:load />`).
-- **nanostores** hold state that any island can read and write. `Counter`
-  demonstrates two separate islands sharing one store, persisted to
-  `localStorage`.
+  directive (e.g. `<Users client:load />`).
 - **@nanostores/query** wraps fetching with caching and deduplication.
   `Users` reads a fetcher store; point it at your own API in
   `src/stores/users.ts`.

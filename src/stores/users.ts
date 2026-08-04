@@ -11,11 +11,24 @@ const [createFetcherStore] = nanoquery({
 export interface User {
   id: number;
   name: string;
+  username: string;
   email: string;
+  phone: string;
+  website: string;
+  address: {
+    street: string;
+    suite: string;
+    city: string;
+    zipcode: string;
+  };
+  company: {
+    name: string;
+    catchPhrase: string;
+    bs: string;
+  };
 }
 
-// A cached, deduplicated fetcher store. Reading it triggers the request;
-// multiple subscribers share one result. Swap the URL for your own API.
-export const $users = createFetcherStore<User[]>([
-  "https://jsonplaceholder.typicode.com/users",
-]);
+const apiUrl = import.meta.env.PUBLIC_USERS_API_URL ?? "https://jsonplaceholder.typicode.com/users";
+
+// A cached, deduplicated fetcher store. Replace the URL with your own team API endpoint.
+export const $users = createFetcherStore<User[]>([apiUrl]);

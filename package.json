@@ -1,7 +1,7 @@
 {
-  "name": "svtest",
+  "name": "team-directory",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "astro dev",
@@ -15,14 +15,15 @@
     "@nanostores/query": "^0.3.4",
     "@nanostores/react": "^1.1.0",
     "@tailwindcss/vite": "4.3.0",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
     "astro": "^6.3.0",
     "nanostores": "^1.2.0",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "tailwindcss": "4.3.0"
   },
+  "devDependencies": {},
   "overrides": {
     "vite": "^7.3.2"
   }
