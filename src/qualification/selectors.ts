@@ -65,6 +65,10 @@ export function getLinkedPeople(state: QualificationState) {
   return entries.filter((entry) => !state.linkedPeople.hiddenIds.includes(entry.id));
 }
 
+function hasValidVatNumber(value?: string) {
+  return typeof value === "string" && /^\d{10}$/.test(value.trim());
+}
+
 export function getSectionCompleteState(state: QualificationState) {
   return {
     contact: hasText(state.contact.name),
@@ -78,7 +82,9 @@ export function getSectionCompleteState(state: QualificationState) {
         : false,
     owner: state.seller.type === "friend" ? hasCompleteOwner(state.seller.owner) : true,
     business: state.seller.type === "business" ? hasCompleteBusiness(state.seller.business) : true,
-    capacity: state.capacity.type !== undefined,
+    capacity:
+      state.capacity.type !== undefined &&
+      (state.capacity.vatRegistered !== "yes" || hasValidVatNumber(state.capacity.vatNumber)),
     contactDetails: hasText(state.contactDetails.phone) || hasText(state.contactDetails.email),
     linkedPeople: getLinkedPeople(state).length > 0,
   };
