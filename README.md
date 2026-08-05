@@ -1,11 +1,10 @@
 # svtest
 
-A barebones scaffold for building with **Astro**, **React**, **TypeScript**,
-**Tailwind CSS**, **[nanostores](https://github.com/nanostores/nanostores)**
-(shared state), and
-**[@nanostores/query](https://github.com/nanostores/query)** (data fetching).
+A compact Astro + React qualification workflow demo built with **TypeScript**,
+**Tailwind CSS**, **nanostores**, **framer-motion**, **lucide-react**, and **zod**.
 
-Use it as a sandbox to try things out.
+Use it as a sandbox for capturing sales qualification details and sharing state
+inside a React island.
 
 ## Getting started
 
@@ -24,30 +23,51 @@ Then open http://localhost:4321.
 | `npm run build`   | Build the production site to `./dist`    |
 | `npm run preview` | Preview the production build locally     |
 
-## Layout
+## Project structure
 
 ```
 src/
-├── components/     React islands (.tsx)
-│   ├── Counter.tsx   reads shared nanostore state
-│   └── Users.tsx     reads a @nanostores/query fetcher store
-├── layouts/        Astro layouts
-├── pages/          Astro routes (index.astro)
-├── stores/         nanostores
-│   ├── counter.ts    persistent shared state
-│   └── users.ts      @nanostores/query fetcher
-└── styles/         global.css (Tailwind entry)
+├── components/
+│   ├── qualification/
+│   │   └── QualificationPage.tsx
+│   └── ui/
+│       ├── Badge.tsx
+│       ├── Button.tsx
+│       └── Input.tsx
+├── layouts/
+│   └── BaseLayout.astro
+├── pages/
+│   └── index.astro
+├── qualification/
+│   ├── components/
+│   │   ├── ConfirmationDialog.tsx
+│   │   ├── LinkedPeopleList.tsx
+│   │   ├── RadioCard.tsx
+│   │   └── SectionCard.tsx
+│   ├── selectors.ts
+│   ├── stores/
+│   │   └── qualificationStore.ts
+│   ├── types.ts
+│   └── validation.ts
+└── styles/
+    └── global.css
 ```
 
-## How it fits together
+## What it does
 
-- **Astro pages** render static HTML and mount React components as
-  [islands](https://docs.astro.build/en/concepts/islands/) with a `client:*`
-  directive (e.g. `<Counter client:load />`).
-- **nanostores** hold state that any island can read and write. `Counter`
-  demonstrates two separate islands sharing one store, persisted to
-  `localStorage`.
-- **@nanostores/query** wraps fetching with caching and deduplication.
-  `Users` reads a fetcher store; point it at your own API in
-  `src/stores/users.ts`.
-- The `@/*` path alias maps to `src/*` (see `tsconfig.json`).
+- `src/pages/index.astro` renders the qualification flow inside `BaseLayout`.
+- `src/components/qualification/QualificationPage.tsx` is the main React island.
+- `src/qualification/stores/qualificationStore.ts` holds app state and persists it
+  to `localStorage` under the key `qualification-crm`.
+- `src/qualification/types.ts`, `src/qualification/selectors.ts`, and
+  `src/qualification/validation.ts` keep form state, derived logic, and rules
+  separate from UI.
+- UI primitives are provided from `src/components/ui`.
+
+## Notes
+
+- State is autosaved locally on every change.
+- The workflow captures contact details, seller type, capacity, linked people,
+  and qualification outcome.
+- This repo does not use `@nanostores/query`, `react-hook-form`, or
+  the old `Users`/`Counter` scaffolding.
